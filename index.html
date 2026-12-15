@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buenavista Pucón · Demo de propuesta</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bosque:#1f3a2e;--musgo:#2f5d46;--madera:#9a5a2f;--crema:#f6f1e7;--tinta:#1d1d1b;--suave:#6b6a64}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--tinta);background:var(--crema);line-height:1.55}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1}
+a{color:inherit}
+.demo{background:var(--tinta);color:#fff;font-size:.8rem;text-align:center;padding:.45rem 1rem}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:.7rem 5vw;background:rgba(246,241,231,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e4dccb}
+nav img{height:58px}nav .links a{margin-left:1.4rem;text-decoration:none;font-weight:500;font-size:.95rem}
+.btn{display:inline-block;background:var(--madera);color:#fff;text-decoration:none;padding:.8rem 1.4rem;border-radius:999px;font-weight:600;border:0;cursor:pointer;font-size:1rem}
+.btn.alt{background:transparent;border:1.5px solid #fff}
+.hero{position:relative;min-height:min(82vh,720px);display:flex;align-items:flex-end;color:#fff;background:url(img/DSCF2656-1024x683.jpg) center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(15,30,22,.85))}
+.hero .in{position:relative;padding:0 5vw 9vh;max-width:820px}
+.hero small{letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;opacity:.9}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);margin:.6rem 0 1rem}
+.hero p{font-size:1.15rem;opacity:.95;margin-bottom:1.6rem}
+.hero .ctas{display:flex;gap:.8rem;flex-wrap:wrap}
+.badge{position:absolute;right:5vw;bottom:9vh;background:var(--crema);color:var(--bosque);padding:1rem 1.2rem;border-radius:14px;max-width:230px;font-size:.9rem}
+.badge b{display:block;font-family:Fraunces;font-size:1.8rem;color:var(--madera)}
+section{padding:5.5rem 5vw}.k{color:var(--madera);text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;font-weight:600}
+section h2{font-size:clamp(1.9rem,3.5vw,2.8rem);margin:.4rem 0 1rem}.lead{color:var(--suave);max-width:640px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin-top:2.4rem}
+.feat div{background:#fff;border-radius:16px;padding:1.3rem;border:1px solid #ece4d4}.feat b{display:block;margin-bottom:.3rem}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;margin-top:2.4rem}
+.u{background:#fff;border-radius:18px;overflow:hidden;border:1px solid #ece4d4;display:flex;flex-direction:column}
+.u img{width:100%;aspect-ratio:4/3;object-fit:cover}.u .t{padding:1.2rem;flex:1;display:flex;flex-direction:column}
+.u h3{font-size:1.35rem}.u ul{list-style:none;color:var(--suave);font-size:.92rem;margin:.6rem 0 1rem}.u li:before{content:"· ";color:var(--madera)}
+.u .p{margin-top:auto;display:flex;justify-content:space-between;align-items:center}.u .p span{font-weight:600}
+.u .p button{background:var(--bosque);color:#fff;border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer}
+.reserva{background:var(--bosque);color:#fff}.reserva .lead{color:#cfe0d4}
+form{margin-top:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;background:rgba(255,255,255,.06);padding:1.4rem;border-radius:18px}
+label{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+input,select{width:100%;margin-top:.35rem;padding:.75rem;border-radius:10px;border:0;font:inherit}
+.res{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid rgba(255,255,255,.15);padding-top:1rem}
+.res b{font-family:Fraunces;font-size:1.5rem}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:.7rem;margin-top:2rem}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:12px}.gal img:nth-child(1){grid-column:span 2;grid-row:span 2}
+.loc{display:grid;grid-template-columns:1fr 1.3fr;gap:2rem;align-items:center}
+iframe{width:100%;height:340px;border:0;border-radius:18px}
+footer{background:var(--tinta);color:#ddd;padding:2.5rem 5vw;font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.wa{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:30}
+@media(max-width:760px){nav .links{display:none}.badge{display:none}.gal{grid-template-columns:1fr 1fr}.loc{grid-template-columns:1fr}}
+</style></head><body>
+<div class="demo">Demo de propuesta preparada por Jesús Rojas · desarrollo web · no es el sitio oficial</div>
+<nav><img src="img/logo.png" alt="Buenavista Pucón"><div class="links"><a href="#hospedajes">Hospedajes</a><a href="#reserva">Reservar</a><a href="#galeria">Galería</a><a href="#ubicacion">Ubicación</a></div><a class="btn" href="#reserva">Reservar</a></nav>
+<header class="hero"><div class="in"><small>Complejo turístico · Pucón</small><h1>Descanso en familia,<br>a 1 km del centro de Pucón</h1><p>Departamentos tipo cabaña equipados, piscina de temporada, tinaja y sauna. Reserva directo y obtén hasta 15% de descuento.</p><div class="ctas"><a class="btn" href="#reserva">Ver disponibilidad</a><a class="btn alt" href="#hospedajes">Conocer hospedajes</a></div></div>
+<div class="badge"><b>15% dcto.</b>reservando directo con nosotros, sin comisiones de plataformas.</div></header>
+<section><span class="k">Lo que hace especial tu estadía</span><h2>Naturaleza, tranquilidad y todo cerca</h2><p class="lead">Un sector tranquilo y de fácil acceso, ideal para desconectarse sin alejarse del lago, las termas y el volcán.</p>
+<div class="feat"><div><b>A 1 km del centro</b>Restaurantes, ferias y playa a minutos.</div><div><b>Tinaja con jacuzzi y sauna</b>Por sesión, para cerrar el día de aventura.</div><div><b>Piscina de temporada</b>Habilitada de noviembre a marzo.</div><div><b>Pet friendly</b>Una mascota por reserva (valor adicional).</div></div></section>
+<section id="hospedajes" style="background:#fff"><span class="k">Elige tu espacio</span><h2>Cuatro tipos de hospedaje</h2><p class="lead">Para parejas, familias y grupos pequeños. Todos con estacionamiento.</p>
+<div class="units">
+<div class="u"><img src="img/DSCF2846-HDR.jpg" alt=""><div class="t"><h3>Departamento Dúplex</h3><ul><li>3 habitaciones · hasta 6 personas</li><li>Dos pisos, cocina equipada</li><li>Living-comedor y Smart TV</li></ul><div class="p"><span>Consultar valor</span><button onclick="pick('Departamento Dúplex')">Reservar</button></div></div></div>
+<div class="u"><img src="img/DSCF2873-HDR.jpg" alt=""><div class="t"><h3>Cabaña Estándar</h3><ul><li>2 habitaciones · hasta 5 personas</li><li>Cocina equipada</li><li>Living-comedor y Smart TV</li></ul><div class="p"><span>Consultar valor</span><button onclick="pick('Cabaña Estándar')">Reservar</button></div></div></div>
+<div class="u"><img src="img/DSCF2894-HDR-2-1024x683.jpg" alt=""><div class="t"><h3>Habitación Matrimonial</h3><ul><li>Hasta 2 personas</li><li>Cama matrimonial, baño privado</li><li>Wifi y desayuno</li></ul><div class="p"><span>Desde $47.000</span><button onclick="pick('Habitación Matrimonial')">Reservar</button></div></div></div>
+<div class="u"><img src="img/DSCF2915-HDR.jpg" alt=""><div class="t"><h3>Habitación Doble Twin</h3><ul><li>Hasta 2 personas</li><li>Dos camas individuales, baño privado</li><li>Wifi y desayuno</li></ul><div class="p"><span>Consultar valor</span><button onclick="pick('Habitación Doble Twin')">Reservar</button></div></div></div>
+</div></section>
+<section id="reserva" class="reserva"><span class="k" style="color:#e6b98a">Reserva directa</span><h2>Consulta disponibilidad en segundos</h2><p class="lead">Eliges fechas y hospedaje, y tu solicitud llega lista al WhatsApp del complejo. En la versión final se puede sumar calendario de ocupación y abono con Mercado Pago.</p>
+<form onsubmit="return enviar(event)"><div><label>Llegada</label><input type="date" id="in" required></div><div><label>Salida</label><input type="date" id="out" required></div>
+<div><label>Hospedaje</label><select id="tipo"><option>Departamento Dúplex</option><option>Cabaña Estándar</option><option>Habitación Matrimonial</option><option>Habitación Doble Twin</option></select></div>
+<div><label>Personas</label><select id="pax"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<div class="res"><div><span id="noches">Elige tus fechas</span><br><b>15% dcto. reservando directo</b></div><button class="btn" type="submit">Solicitar por WhatsApp</button></div></form></section>
+<section id="galeria"><span class="k">Galería</span><h2>Así se vive Buenavista</h2>
+<div class="gal"><img src="img/DSCF2864-HDR.jpg" alt=""><img src="img/DSCF2634-1024x683.jpg" alt=""><img src="img/DSCF2912-HDR.jpg" alt=""><img src="img/DSCF3019.jpg" alt=""><img src="img/DSCF2656-1024x683.jpg" alt=""></div></section>
+<section id="ubicacion" style="background:#fff"><div class="loc"><div><span class="k">Ubicación</span><h2>Pasaje Los Chilcos 250, Pucón</h2><p class="lead">A 1 km del centro, cerca del Lago Villarrica, termas, rafting, canopy y el Volcán Villarrica.</p><br><a class="btn" href="https://wa.me/56978247071" target="_blank">Escríbenos por WhatsApp</a></div>
+<iframe loading="lazy" src="https://www.google.com/maps?q=Pasaje+Los+Chilcos+250,+Pucón&output=embed"></iframe></div></section>
+<footer><span>© Cabañas Buenavista Pucón</span><span>Demo preparada por Jesús Rojas · WhatsApp +56 9 8594 6175</span></footer>
+<a class="wa" href="https://wa.me/56978247071" target="_blank" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.8-4.2-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+<script>
+function pick(t){document.getElementById('tipo').value=t;location.hash='reserva'}
+const i=document.getElementById('in'),o=document.getElementById('out'),n=document.getElementById('noches');
+function calc(){const d=(new Date(o.value)-new Date(i.value))/864e5;n.textContent=d>0?d+(d==1?' noche':' noches'):'Elige tus fechas'}
+i.onchange=o.onchange=calc;
+function enviar(e){e.preventDefault();const m=`Hola! Quiero reservar ${tipo.value} para ${pax.value} persona(s), del ${i.value} al ${o.value}. Vi el 15% de descuento por reserva directa.`;window.open('https://wa.me/56978247071?text='+encodeURIComponent(m));return false}
+</script></body></html>
